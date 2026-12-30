@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use App\Models\Registration;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class RoutesTest extends TestCase
 {
@@ -12,8 +13,8 @@ class RoutesTest extends TestCase
 
     /**
      * Static pages should return 200 and render the correct views.
-     * @dataProvider staticPagesProvider
      */
+    #[DataProvider('staticPagesProvider')]
     public function test_static_pages_load(string $uri, string $view): void
     {
         $response = $this->get($uri);
